@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine 💖</title>
+
+<!-- Font Awesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:18px;
+  animation:floatUp 6s linear infinite;
+  opacity:0.7;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:0;}
+  20%{opacity:1;}
+  100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* PANEL */
+.panel{
+  width:90%;
+  max-width:520px;
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.3);
+  position:absolute;
+  transition:0.6s;
+}
+
+.hidden{
+  opacity:0;
+  pointer-events:none;
+  transform:scale(1.1);
+}
+
+h1{
+  color:#ff4e50;
+  margin-bottom:20px;
+}
+
+p{
+  color:#333;
+  margin-bottom:25px;
+}
+
+/* Buttons */
+.button-row{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+  position:relative;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  font-size:16px;
+  transition:0.3s;
+}
+
+#yesBtn{
+  background:#ff4e50;
+  color:white;
+}
+
+#noBtn{
+  background:#333;
+  color:white;
+  position:relative;
+}
+
+/* Gifts */
+.gift{
+  font-size:60px;
+  cursor:pointer;
+  margin:15px;
+  transition:0.3s;
+}
+.gift:hover{
+  transform:scale(1.2) rotate(10deg);
+}
+
+/* Final Text */
+.finalText{
+  font-size:22px;
+  color:#ff4e50;
+  animation:glow 1.5s infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 5px #ff758c;}
+  to{text-shadow:0 0 20px #ff4e50;}
+}
+
+/* Contact Section */
+.contact{
+  margin-top:20px;
+}
+
+.icons{
+  margin-top:15px;
+  display:flex;
+  justify-content:center;
+  gap:30px;
+}
+
+.icons a{
+  font-size:35px;
+  transition:0.3s;
+}
+
+.icons a:hover{
+  transform:scale(1.2);
+}
+
+.fa-whatsapp{
+  color:#25D366;
+}
+
+.fa-envelope{
+  color:#ff4e50;
+}
+
+/* Extra Service Panel */
+.service-box{
+  margin-top:25px;
+  padding:15px;
+  background:#ffe6ec;
+  border-radius:15px;
+  font-size:14px;
+  color:#444;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="panel" id="p1">
+  <h1>Hey ❤️</h1>
+  <p>I want to tell you something important...</p>
+  <button onclick="next(1)">Continue</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="panel hidden" id="p2">
+  <h1>You Mean Everything 💕</h1>
+  <p>You make my life beautiful and special ✨</p>
+  <button onclick="next(2)">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="panel hidden" id="p3">
+  <h1>Will You Be My Valentine? 💖</h1>
+  <div class="button-row">
+    <button id="yesBtn" onclick="showGifts()">YES 😍</button>
+    <button id="noBtn">NO 🙈</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="panel hidden" id="p4">
+  <h1>Choose Your Surprise 🎁</h1>
+  <div>
+    <span class="gift" onclick="openGift(1)">🧸</span>
+    <span class="gift" onclick="openGift(2)">🍫</span>
+    <span class="gift" onclick="openGift(3)">💍</span>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="panel hidden" id="p5">
+  <h1 class="finalText" id="finalMessage"></h1>
+
+  <div class="contact">
+    <h3>Contact Me 💌</h3>
+    <div class="icons">
+      <!-- Replace number -->
+      <a href="https://wa.me/+91 84285 04903" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+
+      <!-- Replace email -->
+      <a href="mailto:techworks.ofc@email.com">
+        <i class="fas fa-envelope"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- Extra Service Info -->
+  <div class="service-box">
+  💻 If you would like a website like this — 
+  love proposal page, birthday surprise page, 
+  portfolio, or business website — 
+  feel free to contact me anytime 😉
+</div>
+
+</div>
+
+<script>
+
+/* Navigation */
+function next(n){
+  document.getElementById("p"+n).classList.add("hidden");
+  document.getElementById("p"+(n+1)).classList.remove("hidden");
+}
+
+function showGifts(){
+  document.getElementById("p3").classList.add("hidden");
+  document.getElementById("p4").classList.remove("hidden");
+}
+
+/* NO button move only when hover near */
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseenter", function(){
+
+  const moveX = (Math.random()*200)-100;
+  const moveY = (Math.random()*100)-50;
+
+  noBtn.style.transform =
+    "translate("+moveX+"px,"+moveY+"px)";
+});
+
+/* Gift */
+function openGift(num){
+  document.getElementById("p4").classList.add("hidden");
+  document.getElementById("p5").classList.remove("hidden");
+
+  const msg=document.getElementById("finalMessage");
+
+  if(num==1){
+    msg.innerHTML="A Cute Teddy Just For You 🧸💖";
+  }
+  if(num==2){
+    msg.innerHTML="Sweet Chocolates For My Sweetheart 🍫❤️";
+  }
+  if(num==3){
+    msg.innerHTML="My Heart Is Yours Forever 💍💕";
+  }
+
+  burstHearts();
+}
+
+/* Hearts */
+function burstHearts(){
+  for(let i=0;i<60;i++){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  }
+}
+
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},800);
+
+</script>
+
+</body>
+</html>
